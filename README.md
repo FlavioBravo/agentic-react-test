@@ -1,4 +1,4 @@
-# AI Development Quiz App
+# AI Development Quiz App for Agentic React Position
 
 React 19 + TypeScript + Vite + Tailwind CSS v4 for FullStack Labs test.
 
