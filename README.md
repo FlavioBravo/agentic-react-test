@@ -1,6 +1,6 @@
 # AI Development Quiz App
 
-React 19 + TypeScript + Vite + Tailwind CSS v4.
+React 19 + TypeScript + Vite + Tailwind CSS v4 for FullStack Labs test.
 
 ## Mock API
 
