@@ -1,0 +1,28 @@
+---
+description: shadcn/ui, Tailwind, and accessibility guidelines
+globs: "**/components/**/*.{ts,tsx}"
+alwaysApply: false
+---
+
+# shadcn/ui & Accessibility
+
+## shadcn/ui
+
+- Primary UI library: copy from the shadcn registry (not an npm package install of the kit)
+- Customize copied components; extend with variants/props as needed
+- Compose with Radix primitives; style with TailwindCSS utilities
+- Respect existing design-system patterns — do not invent parallel button/input styles
+
+## Accessibility (WCAG 2.1 AA)
+
+- Semantic HTML first; ARIA only when semantics are insufficient
+- Full keyboard support; visible focus; screen-reader-friendly labels
+- Do not rely on color alone for meaning
+
+```tsx
+// ❌ BAD
+<div onClick={onSave}>Save</div>
+
+// ✅ GOOD
+<button type="button" onClick={onSave}>Save</button>
+```

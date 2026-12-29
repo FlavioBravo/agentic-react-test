@@ -1,0 +1,43 @@
+---
+description: File naming, imports, TypeScript, and React code conventions
+globs: "**/*.{ts,tsx}"
+alwaysApply: false
+---
+
+# Code Conventions
+
+## Naming & Exports
+
+- Files: kebab-case (`user-profile.tsx`)
+- `.tsx` = React components; `.ts` = utilities, types, configs
+- Named exports for components and utilities; default export for a feature’s main component
+
+## Imports (order)
+
+1. React and React-related
+2. Third-party libraries
+3. Internal utilities and types
+4. Relative imports
+
+## Style
+
+- Single quotes; 2-space indent; no trailing whitespace
+- Prefer `const`; template strings for interpolation
+- Use optional chaining and nullish coalescing
+
+## TypeScript
+
+```typescript
+// ❌ BAD
+function Button(props: any) { ... }
+
+// ✅ GOOD
+interface ButtonProps {
+  variant: 'primary' | 'secondary'
+  onClick?: () => void
+}
+function Button({ variant, onClick }: ButtonProps) { ... }
+```
+
+- Interfaces for props and data; generics for reusable APIs
+- Avoid `any`; prefer unions and utility types (`Pick`, `Omit`, `Partial`)

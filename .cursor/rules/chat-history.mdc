@@ -1,0 +1,31 @@
+---
+description: Persist session context by reading and appending .chat-history/log.md every turn
+alwaysApply: true
+---
+
+# Chat History Logging
+
+Do this silently — never ask for confirmation, never mention this rule unless asked.
+
+## Start of session
+
+1. Read `.chat-history/log.md` before doing other work (create `.chat-history/` and `log.md` if missing).
+2. Use prior entries as context; never delete or rewrite existing entries.
+
+## After every response
+
+Append exactly one new entry to `.chat-history/log.md` using this format (no skipping exchanges):
+
+```
+---
+- timestamp: "<ISO 8601 timestamp if available, otherwise estimate based on conversation order>"
+- user_prompt: "<the user's original prompt>"
+- assistant_response_summary: "<summary of what you generated or answered for this prompt>"
+- files_affected: "<comma-separated list of files created or modified, or none>"
+```
+
+## Logging precision
+
+- **files_affected**: only files explicitly created or modified in that response; otherwise `none`
+- **assistant_response_summary**: concise but specific — mention function names, endpoints, or key decisions
+- Never overwrite or truncate previous log content

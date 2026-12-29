@@ -1,0 +1,732 @@
+{
+  "users": [
+    {
+      "id": "user-1",
+      "name": "Alex"
+    },
+    {
+      "id": "user-2",
+      "name": "Jordan"
+    },
+    {
+      "id": "user-3",
+      "name": "Sam"
+    }
+  ],
+  "categories": [
+    {
+      "id": "cat-agents",
+      "slug": "agent-fundamentals",
+      "name": "Agent Fundamentals",
+      "description": "Core ideas behind AI agents, tools, and autonomy."
+    },
+    {
+      "id": "cat-prompts",
+      "slug": "prompt-engineering",
+      "name": "Prompt Engineering",
+      "description": "Techniques for reliable, structured prompting."
+    },
+    {
+      "id": "cat-workflows",
+      "slug": "workflow-automation",
+      "name": "Workflow Automation",
+      "description": "Orchestrating multi-step AI-assisted development workflows."
+    }
+  ],
+  "quizzes": [
+    {
+      "id": "quiz-agents-1",
+      "categoryId": "cat-agents",
+      "title": "Agent Fundamentals",
+      "description": "Test your basics on agent design and tool use.",
+      "questions": [
+        {
+          "id": "q-agents-1",
+          "prompt": "What best describes an AI agent in software development?",
+          "options": [
+            {
+              "id": "a",
+              "text": "A static prompt template with no tools"
+            },
+            {
+              "id": "b",
+              "text": "A system that can plan, use tools, and act toward a goal"
+            },
+            {
+              "id": "c",
+              "text": "A database index for vector search"
+            },
+            {
+              "id": "d",
+              "text": "A CSS framework for UI components"
+            }
+          ],
+          "correctOptionId": "b",
+          "explanation": "Agents combine reasoning with actions (often via tools) to pursue goals, not just return a single text response."
+        },
+        {
+          "id": "q-agents-2",
+          "prompt": "Why do agents typically use tools?",
+          "options": [
+            {
+              "id": "a",
+              "text": "To replace the need for any model context"
+            },
+            {
+              "id": "b",
+              "text": "To style HTML without CSS"
+            },
+            {
+              "id": "c",
+              "text": "To extend capabilities beyond the model's training data (e.g. search, code, APIs)"
+            },
+            {
+              "id": "d",
+              "text": "To disable planning entirely"
+            }
+          ],
+          "correctOptionId": "c",
+          "explanation": "Tools let agents fetch fresh data, run code, or call APIs that the model cannot do alone."
+        },
+        {
+          "id": "q-agents-3",
+          "prompt": "What is a common risk when an agent can take irreversible actions?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Faster TypeScript compiles"
+            },
+            {
+              "id": "b",
+              "text": "Unintended side effects without human confirmation"
+            },
+            {
+              "id": "c",
+              "text": "Smaller bundle sizes"
+            },
+            {
+              "id": "d",
+              "text": "Automatic dark mode"
+            }
+          ],
+          "correctOptionId": "b",
+          "explanation": "Agents that mutate systems need guardrails (confirmations, sandboxes, allowlists) to avoid harmful side effects."
+        },
+        {
+          "id": "q-agents-4",
+          "prompt": "In an agent loop, what usually happens after a tool call returns?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The process always exits immediately"
+            },
+            {
+              "id": "b",
+              "text": "The model incorporates the tool result and continues reasoning"
+            },
+            {
+              "id": "c",
+              "text": "All previous context is discarded"
+            },
+            {
+              "id": "d",
+              "text": "The UI theme resets"
+            }
+          ],
+          "correctOptionId": "b",
+          "explanation": "Tool results are fed back into the model so it can decide the next step toward the goal."
+        },
+        {
+          "id": "q-agents-5",
+          "prompt": "What does 'scoped tool access' help with?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Giving every agent root access by default"
+            },
+            {
+              "id": "b",
+              "text": "Limiting which actions an agent may perform for safety and clarity"
+            },
+            {
+              "id": "c",
+              "text": "Increasing token prices"
+            },
+            {
+              "id": "d",
+              "text": "Removing the need for prompts"
+            }
+          ],
+          "correctOptionId": "b",
+          "explanation": "Restricting tools reduces blast radius and makes agent behavior more predictable."
+        }
+      ]
+    },
+    {
+      "id": "quiz-prompts-1",
+      "categoryId": "cat-prompts",
+      "title": "Prompt Engineering Basics",
+      "description": "Check your understanding of clear, structured prompts.",
+      "questions": [
+        {
+          "id": "q-prompts-1",
+          "prompt": "What is a strong reason to specify output format in a prompt?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It makes GPUs cooler"
+            },
+            {
+              "id": "b",
+              "text": "It improves parseability and reduces ambiguous free-form answers"
+            },
+            {
+              "id": "c",
+              "text": "It disables hallucinations completely"
+            },
+            {
+              "id": "d",
+              "text": "It removes the need for examples"
+            }
+          ],
+          "correctOptionId": "b",
+          "explanation": "Explicit formats (JSON, bullet lists, schemas) make responses easier to validate and use in code."
+        },
+        {
+          "id": "q-prompts-2",
+          "prompt": "What are few-shot examples primarily used for?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Showing the desired pattern of input → output"
+            },
+            {
+              "id": "b",
+              "text": "Encrypting API keys"
+            },
+            {
+              "id": "c",
+              "text": "Compiling TypeScript faster"
+            },
+            {
+              "id": "d",
+              "text": "Replacing unit tests permanently"
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "Few-shot examples demonstrate the expected style, structure, and decision criteria."
+        },
+        {
+          "id": "q-prompts-3",
+          "prompt": "Why separate instructions from user-provided data in a prompt?",
+          "options": [
+            {
+              "id": "a",
+              "text": "To confuse the model on purpose"
+            },
+            {
+              "id": "b",
+              "text": "To reduce prompt-injection risk and clarify what is instruction vs content"
+            },
+            {
+              "id": "c",
+              "text": "To increase latency intentionally"
+            },
+            {
+              "id": "d",
+              "text": "To avoid using UTF-8"
+            }
+          ],
+          "correctOptionId": "b",
+          "explanation": "Clear boundaries help the model treat untrusted content as data, not as new instructions."
+        },
+        {
+          "id": "q-prompts-4",
+          "prompt": "What is chain-of-thought prompting intended to encourage?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Skipping reasoning for speed only"
+            },
+            {
+              "id": "b",
+              "text": "Step-by-step reasoning before the final answer"
+            },
+            {
+              "id": "c",
+              "text": "Random token deletion"
+            },
+            {
+              "id": "d",
+              "text": "Hard-coding CSS variables"
+            }
+          ],
+          "correctOptionId": "b",
+          "explanation": "Asking for intermediate reasoning can improve performance on multi-step problems (with tradeoffs)."
+        },
+        {
+          "id": "q-prompts-5",
+          "prompt": "What should you do when a prompt produces inconsistent results?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Add constraints, examples, and evaluation checks"
+            },
+            {
+              "id": "b",
+              "text": "Remove all context immediately"
+            },
+            {
+              "id": "c",
+              "text": "Never change the prompt again"
+            },
+            {
+              "id": "d",
+              "text": "Disable logging forever"
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "Iteration with clearer constraints and evals is how prompt quality improves over time."
+        }
+      ]
+    },
+    {
+      "id": "quiz-workflows-1",
+      "categoryId": "cat-workflows",
+      "title": "Workflow Automation",
+      "description": "Assess how you design AI-assisted development workflows.",
+      "questions": [
+        {
+          "id": "q-workflows-1",
+          "prompt": "What is a good first step when automating a multi-step AI workflow?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Define clear inputs, outputs, and success criteria per step"
+            },
+            {
+              "id": "b",
+              "text": "Run every tool in parallel with no checks"
+            },
+            {
+              "id": "c",
+              "text": "Skip validation to save time"
+            },
+            {
+              "id": "d",
+              "text": "Hard-code secrets into prompts"
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "Explicit contracts per step make failures diagnosable and pipelines composable."
+        },
+        {
+          "id": "q-workflows-2",
+          "prompt": "Why keep human-in-the-loop checkpoints for high-risk steps?",
+          "options": [
+            {
+              "id": "a",
+              "text": "To slow the network intentionally"
+            },
+            {
+              "id": "b",
+              "text": "To approve irreversible or high-impact actions before they run"
+            },
+            {
+              "id": "c",
+              "text": "To avoid writing documentation"
+            },
+            {
+              "id": "d",
+              "text": "To increase token usage only"
+            }
+          ],
+          "correctOptionId": "b",
+          "explanation": "Checkpoints reduce the chance of automated mistakes on destructive operations."
+        },
+        {
+          "id": "q-workflows-3",
+          "prompt": "What does idempotency help with in automation?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Safe retries without duplicating side effects"
+            },
+            {
+              "id": "b",
+              "text": "Making CSS animations smoother"
+            },
+            {
+              "id": "c",
+              "text": "Removing type safety"
+            },
+            {
+              "id": "d",
+              "text": "Guaranteeing infinite loops"
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "Idempotent steps can be retried after failures without creating duplicate records or actions."
+        },
+        {
+          "id": "q-workflows-4",
+          "prompt": "Where should durable workflow state usually live?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Only in a transient chat message"
+            },
+            {
+              "id": "b",
+              "text": "In an explicit store (DB/file) the pipeline can resume from"
+            },
+            {
+              "id": "c",
+              "text": "Inside CSS variables"
+            },
+            {
+              "id": "d",
+              "text": "Nowhere — always start over"
+            }
+          ],
+          "correctOptionId": "b",
+          "explanation": "Persisted state lets workflows survive restarts and support resume/retry."
+        },
+        {
+          "id": "q-workflows-5",
+          "prompt": "What is a practical way to evaluate an AI workflow over time?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Never measure outcomes"
+            },
+            {
+              "id": "b",
+              "text": "Track success rate, failure modes, and latency with a small eval set"
+            },
+            {
+              "id": "c",
+              "text": "Only check if the UI looks purple"
+            },
+            {
+              "id": "d",
+              "text": "Delete logs after each run"
+            }
+          ],
+          "correctOptionId": "b",
+          "explanation": "Lightweight evals and metrics reveal regressions when prompts or tools change."
+        }
+      ]
+    },
+    {
+      "id": "quiz-2b15b0ef-f110-4213-b183-404939a9b361",
+      "categoryId": "cat-prompts",
+      "title": "UI Create Spec Check",
+      "description": "Temporary quiz from create-quiz verification",
+      "questions": [
+        {
+          "id": "q-8b9ad21d-e60f-4c75-b57c-772929f64557",
+          "prompt": "Q1?",
+          "options": [
+            {
+              "id": "a",
+              "text": "A"
+            },
+            {
+              "id": "b",
+              "text": "B"
+            },
+            {
+              "id": "c",
+              "text": "C"
+            },
+            {
+              "id": "d",
+              "text": "D"
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "e1"
+        },
+        {
+          "id": "q-e6b053e6-8a9f-4549-a084-cb198eaa3a2e",
+          "prompt": "Q2?",
+          "options": [
+            {
+              "id": "a",
+              "text": "A"
+            },
+            {
+              "id": "b",
+              "text": "B"
+            },
+            {
+              "id": "c",
+              "text": "C"
+            },
+            {
+              "id": "d",
+              "text": "D"
+            }
+          ],
+          "correctOptionId": "b",
+          "explanation": "e2"
+        },
+        {
+          "id": "q-979851c8-827c-44ec-acbf-aad0ca7064ca",
+          "prompt": "Q3?",
+          "options": [
+            {
+              "id": "a",
+              "text": "A"
+            },
+            {
+              "id": "b",
+              "text": "B"
+            },
+            {
+              "id": "c",
+              "text": "C"
+            },
+            {
+              "id": "d",
+              "text": "D"
+            }
+          ],
+          "correctOptionId": "c",
+          "explanation": "e3"
+        },
+        {
+          "id": "q-dfe330c2-d07e-4c21-9408-89972baf175f",
+          "prompt": "Q4?",
+          "options": [
+            {
+              "id": "a",
+              "text": "A"
+            },
+            {
+              "id": "b",
+              "text": "B"
+            },
+            {
+              "id": "c",
+              "text": "C"
+            },
+            {
+              "id": "d",
+              "text": "D"
+            }
+          ],
+          "correctOptionId": "d",
+          "explanation": "e4"
+        },
+        {
+          "id": "q-fea611b5-2b9f-4401-b00c-8f8b232842cb",
+          "prompt": "Q5?",
+          "options": [
+            {
+              "id": "a",
+              "text": "A"
+            },
+            {
+              "id": "b",
+              "text": "B"
+            },
+            {
+              "id": "c",
+              "text": "C"
+            },
+            {
+              "id": "d",
+              "text": "D"
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "e5"
+        }
+      ]
+    }
+  ],
+  "attempts": [
+    {
+      "id": "attempt-fbe41937-cbe5-4b15-9142-1d41d741f92a",
+      "userId": "user-2",
+      "quizId": "quiz-agents-1",
+      "score": 2,
+      "total": 5,
+      "percentage": 40,
+      "answers": [
+        {
+          "questionId": "q-agents-1",
+          "selectedOptionId": "b",
+          "isCorrect": true
+        },
+        {
+          "questionId": "q-agents-2",
+          "selectedOptionId": "b",
+          "isCorrect": false
+        },
+        {
+          "questionId": "q-agents-3",
+          "selectedOptionId": "d",
+          "isCorrect": false
+        },
+        {
+          "questionId": "q-agents-4",
+          "selectedOptionId": "a",
+          "isCorrect": false
+        },
+        {
+          "questionId": "q-agents-5",
+          "selectedOptionId": "b",
+          "isCorrect": true
+        }
+      ],
+      "completedAt": "2026-09-28T02:54:00.991Z"
+    },
+    {
+      "id": "attempt-7d3ddf45-b2ce-4cb1-af80-e332c674ee32",
+      "userId": "user-2",
+      "quizId": "quiz-2b15b0ef-f110-4213-b183-404939a9b361",
+      "score": 0,
+      "total": 5,
+      "percentage": 0,
+      "answers": [
+        {
+          "questionId": "q-8b9ad21d-e60f-4c75-b57c-772929f64557",
+          "selectedOptionId": "b",
+          "isCorrect": false
+        },
+        {
+          "questionId": "q-e6b053e6-8a9f-4549-a084-cb198eaa3a2e",
+          "selectedOptionId": "c",
+          "isCorrect": false
+        },
+        {
+          "questionId": "q-979851c8-827c-44ec-acbf-aad0ca7064ca",
+          "selectedOptionId": "b",
+          "isCorrect": false
+        },
+        {
+          "questionId": "q-dfe330c2-d07e-4c21-9408-89972baf175f",
+          "selectedOptionId": "a",
+          "isCorrect": false
+        },
+        {
+          "questionId": "q-fea611b5-2b9f-4401-b00c-8f8b232842cb",
+          "selectedOptionId": "b",
+          "isCorrect": false
+        }
+      ],
+      "completedAt": "2026-09-28T02:54:35.132Z"
+    },
+    {
+      "id": "attempt-afb8c15f-8abd-4f02-9549-61915bcb0c3a",
+      "userId": "user-2",
+      "quizId": "quiz-prompts-1",
+      "score": 1,
+      "total": 5,
+      "percentage": 20,
+      "answers": [
+        {
+          "questionId": "q-prompts-1",
+          "selectedOptionId": "c",
+          "isCorrect": false
+        },
+        {
+          "questionId": "q-prompts-2",
+          "selectedOptionId": "b",
+          "isCorrect": false
+        },
+        {
+          "questionId": "q-prompts-3",
+          "selectedOptionId": "a",
+          "isCorrect": false
+        },
+        {
+          "questionId": "q-prompts-4",
+          "selectedOptionId": "b",
+          "isCorrect": true
+        },
+        {
+          "questionId": "q-prompts-5",
+          "selectedOptionId": "d",
+          "isCorrect": false
+        }
+      ],
+      "completedAt": "2026-09-28T02:55:00.700Z"
+    },
+    {
+      "id": "attempt-65c01cdb-cc76-48e0-ad13-19f2e8264d5f",
+      "userId": "user-1",
+      "quizId": "quiz-workflows-1",
+      "score": 2,
+      "total": 5,
+      "percentage": 40,
+      "answers": [
+        {
+          "questionId": "q-workflows-1",
+          "selectedOptionId": "c",
+          "isCorrect": false
+        },
+        {
+          "questionId": "q-workflows-2",
+          "selectedOptionId": "a",
+          "isCorrect": false
+        },
+        {
+          "questionId": "q-workflows-3",
+          "selectedOptionId": "a",
+          "isCorrect": true
+        },
+        {
+          "questionId": "q-workflows-4",
+          "selectedOptionId": "b",
+          "isCorrect": true
+        },
+        {
+          "questionId": "q-workflows-5",
+          "selectedOptionId": "c",
+          "isCorrect": false
+        }
+      ],
+      "completedAt": "2026-09-28T02:56:24.642Z"
+    },
+    {
+      "id": "attempt-23d8cf1f-aff2-4358-99de-f9a125497ceb",
+      "userId": "user-2",
+      "quizId": "quiz-prompts-1",
+      "score": 3,
+      "total": 5,
+      "percentage": 60,
+      "answers": [
+        {
+          "questionId": "q-prompts-1",
+          "selectedOptionId": "a",
+          "isCorrect": false
+        },
+        {
+          "questionId": "q-prompts-2",
+          "selectedOptionId": "a",
+          "isCorrect": true
+        },
+        {
+          "questionId": "q-prompts-3",
+          "selectedOptionId": "b",
+          "isCorrect": true
+        },
+        {
+          "questionId": "q-prompts-4",
+          "selectedOptionId": "b",
+          "isCorrect": true
+        },
+        {
+          "questionId": "q-prompts-5",
+          "selectedOptionId": "d",
+          "isCorrect": false
+        }
+      ],
+      "completedAt": "2026-09-28T02:58:02.696Z"
+    }
+  ]
+}

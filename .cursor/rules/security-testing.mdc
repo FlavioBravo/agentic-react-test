@@ -1,0 +1,25 @@
+---
+description: Security, testing, and error-handling expectations
+globs: "**/*.{ts,tsx}"
+alwaysApply: false
+---
+
+# Security, Testing & Safety
+
+## Security
+
+- Validate and sanitize user input (XSS); never trust client-only checks for authz
+- Secrets only in env vars — never commit or embed in client bundles
+- Careful with `dangerouslySetInnerHTML`; prefer text nodes
+
+## Testing
+
+- Unit: utilities and custom hooks (Vitest)
+- Components/flows: React Testing Library
+- E2E when critical paths need it (Playwright/Cypress)
+- Include basic a11y checks where practical
+
+## Errors
+
+- Error boundaries for UI failures; friendly messages (no stack traces to users)
+- Typed/custom errors for domain failures; log with enough context to debug
